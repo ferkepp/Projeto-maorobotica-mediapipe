@@ -1,0 +1,21 @@
+# Ambiente virtual Python
+venv/
+env/
+.venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Capturas de tela (prints da interface)
+prints/
+
+# Configuracoes do editor
+.vscode/
+
+# Arquivos temporarios
+*.tmp
+qa/
+qa_*.png
+z_*.png

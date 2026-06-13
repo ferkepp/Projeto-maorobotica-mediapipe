@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Esquema de Ligação - Mão Robótica</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; max-width: 1400px; margin: 0 auto; }
+  h1 { color: #333; }
+  h2 { color: #c00; border-bottom: 2px solid #c00; padding-bottom: 5px; }
+  .legenda { background: #fff3cd; border: 2px solid #ffc107; padding: 15px; border-radius: 8px; margin: 20px 0; }
+  .critico { background: #f8d7da; border: 2px solid #dc3545; padding: 15px; border-radius: 8px; margin: 20px 0; }
+  table { border-collapse: collapse; width: 100%; background: white; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+  th { background: #007acc; color: white; }
+  .vermelho { color: #d00; font-weight: bold; }
+  .preto { color: #000; font-weight: bold; }
+  .amarelo { color: #b8860b; font-weight: bold; }
+  svg { background: white; border: 1px solid #ccc; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<h1>🤖 Esquema de Ligação — Mão Robótica MediaPipe</h1>
+
+<div class="critico">
+<strong>⚠️ ANTES DE COMEÇAR:</strong> Desligue tudo. Faça as conexões. Só depois ligue a fonte e o Arduino.
+</div>
+
+<svg viewBox="0 0 1300 800" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo -->
+  <rect x="0" y="0" width="1300" height="800" fill="#fafafa"/>
+
+  <!-- Arduino UNO -->
+  <rect x="50" y="50" width="300" height="180" fill="#005f87" stroke="#003355" stroke-width="3" rx="10"/>
+  <text x="200" y="80" fill="white" font-size="22" font-weight="bold" text-anchor="middle">ARDUINO UNO</text>
+  <text x="200" y="105" fill="white" font-size="12" text-anchor="middle">USB no PC</text>
+
+  <!-- Pinos digitais Arduino -->
+  <circle cx="80"  cy="180" r="8" fill="#444"/><text x="80"  y="210" font-size="14" text-anchor="middle" font-weight="bold">10</text>
+  <circle cx="115" cy="180" r="8" fill="#444"/><text x="115" y="210" font-size="14" text-anchor="middle" font-weight="bold">9</text>
+  <circle cx="150" cy="180" r="8" fill="#444"/><text x="150" y="210" font-size="14" text-anchor="middle" font-weight="bold">8</text>
+  <circle cx="185" cy="180" r="8" fill="#444"/><text x="185" y="210" font-size="14" text-anchor="middle" font-weight="bold">7</text>
+  <circle cx="220" cy="180" r="8" fill="#444"/><text x="220" y="210" font-size="14" text-anchor="middle" font-weight="bold">6</text>
+  <circle cx="320" cy="180" r="10" fill="black" stroke="white" stroke-width="2"/>
+  <text x="320" y="210" font-size="14" text-anchor="middle" font-weight="bold" fill="#c00">GND</text>
+
+  <!-- Protoboard -->
+  <rect x="50" y="320" width="900" height="400" fill="white" stroke="#888" stroke-width="3" rx="8"/>
+  <!-- Trilho + cima -->
+  <rect x="60" y="335" width="880" height="25" fill="#ffe5e5" stroke="#d00"/>
+  <text x="40" y="352" fill="#d00" font-size="20" font-weight="bold">+</text>
+  <text x="950" y="352" fill="#d00" font-size="20" font-weight="bold">+</text>
+  <!-- Trilho - cima -->
+  <rect x="60" y="365" width="880" height="25" fill="#e5e5ff" stroke="#00d"/>
+  <text x="40" y="382" fill="#00d" font-size="20" font-weight="bold">−</text>
+  <text x="950" y="382" fill="#00d" font-size="20" font-weight="bold">−</text>
+  <!-- Linhas de componente -->
+  <rect x="60" y="400" width="880" height="120" fill="#fff" stroke="#ddd"/>
+  <text x="500" y="445" font-size="14" text-anchor="middle" fill="#888">(linhas a-e — não usar para alimentação)</text>
+  <line x1="60" y1="525" x2="940" y2="525" stroke="#888" stroke-dasharray="4"/>
+  <rect x="60" y="530" width="880" height="120" fill="#fff" stroke="#ddd"/>
+  <text x="500" y="595" font-size="14" text-anchor="middle" fill="#888">(linhas f-j — não usar para alimentação)</text>
+  <!-- Trilho + baixo -->
+  <rect x="60" y="660" width="880" height="25" fill="#ffe5e5" stroke="#d00"/>
+  <text x="40" y="677" fill="#d00" font-size="20" font-weight="bold">+</text>
+  <!-- Trilho - baixo -->
+  <rect x="60" y="690" width="880" height="25" fill="#e5e5ff" stroke="#00d"/>
+  <text x="40" y="707" fill="#00d" font-size="20" font-weight="bold">−</text>
+
+  <text x="500" y="310" font-size="18" font-weight="bold" text-anchor="middle">PROTOBOARD</text>
+
+  <!-- Fonte MB-102 / HW-131 -->
+  <rect x="700" y="100" width="220" height="140" fill="#222" stroke="black" stroke-width="2" rx="8"/>
+  <text x="810" y="130" fill="white" font-size="16" font-weight="bold" text-anchor="middle">FONTE MB-102/HW-131</text>
+  <text x="810" y="150" fill="white" font-size="12" text-anchor="middle">USB no carregador 5V</text>
+  <rect x="730" y="170" width="50" height="20" fill="#f4d000"/>
+  <text x="755" y="184" font-size="11" text-anchor="middle" font-weight="bold">5V</text>
+  <rect x="840" y="170" width="50" height="20" fill="#f4d000"/>
+  <text x="865" y="184" font-size="11" text-anchor="middle" font-weight="bold">5V</text>
+  <text x="810" y="220" fill="white" font-size="11" text-anchor="middle">⬇ Pinos encaixam nos trilhos +/−</text>
+
+  <!-- Servos (5x) -->
+  <g transform="translate(50,750)">
+    <rect x="0" y="0" width="80" height="40" fill="#444" rx="4"/>
+    <text x="40" y="25" fill="white" font-size="11" text-anchor="middle">Servo 10</text>
+    <text x="40" y="-5" font-size="11" text-anchor="middle">Polegar</text>
+  </g>
+  <g transform="translate(180,750)">
+    <rect x="0" y="0" width="80" height="40" fill="#444" rx="4"/>
+    <text x="40" y="25" fill="white" font-size="11" text-anchor="middle">Servo 9</text>
+    <text x="40" y="-5" font-size="11" text-anchor="middle">Indicador</text>
+  </g>
+  <g transform="translate(310,750)">
+    <rect x="0" y="0" width="80" height="40" fill="#444" rx="4"/>
+    <text x="40" y="25" fill="white" font-size="11" text-anchor="middle">Servo 8</text>
+    <text x="40" y="-5" font-size="11" text-anchor="middle">Médio</text>
+  </g>
+  <g transform="translate(440,750)">
+    <rect x="0" y="0" width="80" height="40" fill="#444" rx="4"/>
+    <text x="40" y="25" fill="white" font-size="11" text-anchor="middle">Servo 7</text>
+    <text x="40" y="-5" font-size="11" text-anchor="middle">Anelar</text>
+  </g>
+  <g transform="translate(570,750)">
+    <rect x="0" y="0" width="80" height="40" fill="#444" rx="4"/>
+    <text x="40" y="25" fill="white" font-size="11" text-anchor="middle">Servo 6</text>
+    <text x="40" y="-5" font-size="11" text-anchor="middle">Mindinho</text>
+  </g>
+
+  <!-- FIOS DE SINAL (amarelo) - servos -> Arduino -->
+  <path d="M 90 750  C 90 600, 80 250, 80 188" stroke="#daa520" stroke-width="2.5" fill="none"/>
+  <path d="M 220 750 C 220 600, 115 250, 115 188" stroke="#daa520" stroke-width="2.5" fill="none"/>
+  <path d="M 350 750 C 350 600, 150 250, 150 188" stroke="#daa520" stroke-width="2.5" fill="none"/>
+  <path d="M 480 750 C 480 600, 185 250, 185 188" stroke="#daa520" stroke-width="2.5" fill="none"/>
+  <path d="M 610 750 C 610 600, 220 250, 220 188" stroke="#daa520" stroke-width="2.5" fill="none"/>
+
+  <!-- FIOS VERMELHOS (servos -> trilho +) -->
+  <path d="M 105 750 L 105 350" stroke="#d00" stroke-width="2.5" fill="none"/>
+  <path d="M 235 750 L 235 350" stroke="#d00" stroke-width="2.5" fill="none"/>
+  <path d="M 365 750 L 365 350" stroke="#d00" stroke-width="2.5" fill="none"/>
+  <path d="M 495 750 L 495 350" stroke="#d00" stroke-width="2.5" fill="none"/>
+  <path d="M 625 750 L 625 350" stroke="#d00" stroke-width="2.5" fill="none"/>
+
+  <!-- FIOS PRETOS (servos -> trilho -) -->
+  <path d="M 120 750 L 120 380" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path d="M 250 750 L 250 380" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path d="M 380 750 L 380 380" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path d="M 510 750 L 510 380" stroke="#000" stroke-width="2.5" fill="none"/>
+  <path d="M 640 750 L 640 380" stroke="#000" stroke-width="2.5" fill="none"/>
+
+  <!-- Fonte conectada nos trilhos -->
+  <path d="M 755 190 L 755 348" stroke="#d00" stroke-width="4" fill="none"/>
+  <path d="M 865 190 L 865 348" stroke="#d00" stroke-width="4" fill="none"/>
+
+  <!-- GND COMUM: Arduino GND -> trilho - -->
+  <path d="M 320 188 C 320 280, 800 280, 800 378" stroke="#c00" stroke-width="4" fill="none" stroke-dasharray="8,4"/>
+  <text x="600" y="275" font-size="14" font-weight="bold" fill="#c00">⚠ GND COMUM (CRÍTICO!)</text>
+
+  <!-- Legenda -->
+  <g transform="translate(1000,100)">
+    <rect x="0" y="0" width="280" height="280" fill="white" stroke="#888" rx="6"/>
+    <text x="140" y="25" font-size="14" font-weight="bold" text-anchor="middle">LEGENDA</text>
+    <line x1="20" y1="50" x2="60" y2="50" stroke="#daa520" stroke-width="3"/>
+    <text x="70" y="55" font-size="12">Sinal (amarelo) → pinos 6-10</text>
+    <line x1="20" y1="80" x2="60" y2="80" stroke="#d00" stroke-width="3"/>
+    <text x="70" y="85" font-size="12">Vermelho (+5V) → trilho +</text>
+    <line x1="20" y1="110" x2="60" y2="110" stroke="#000" stroke-width="3"/>
+    <text x="70" y="115" font-size="12">Preto/marrom (GND) → trilho −</text>
+    <line x1="20" y1="140" x2="60" y2="140" stroke="#c00" stroke-width="3" stroke-dasharray="6,3"/>
+    <text x="70" y="145" font-size="12">GND comum (obrigatório!)</text>
+    <text x="20" y="180" font-size="11" font-weight="bold">⚠ Jumpers da fonte:</text>
+    <text x="20" y="200" font-size="11">Os 2 amarelos em "5V"</text>
+    <text x="20" y="220" font-size="11">Não em "OFF" ou "3.3V"</text>
+    <text x="20" y="250" font-size="11" font-weight="bold">⚠ Botão POWER:</text>
+    <text x="20" y="270" font-size="11">Apertar até LED acender</text>
+  </g>
+</svg>
+
+<h2>📋 Tabela de conexões — siga linha por linha</h2>
+
+<table>
+<tr><th>#</th><th>De (origem)</th><th>Para (destino)</th><th>Cor do fio</th></tr>
+
+<tr><td>1</td><td>Servo 1 — sinal</td><td>Arduino pino <strong>10</strong></td><td class="amarelo">Amarelo/Laranja</td></tr>
+<tr><td>2</td><td>Servo 1 — VCC</td><td>Trilho <strong>+</strong> da protoboard</td><td class="vermelho">Vermelho</td></tr>
+<tr><td>3</td><td>Servo 1 — GND</td><td>Trilho <strong>−</strong> da protoboard</td><td class="preto">Preto/Marrom</td></tr>
+
+<tr><td>4</td><td>Servo 2 — sinal</td><td>Arduino pino <strong>9</strong></td><td class="amarelo">Amarelo/Laranja</td></tr>
+<tr><td>5</td><td>Servo 2 — VCC</td><td>Trilho <strong>+</strong></td><td class="vermelho">Vermelho</td></tr>
+<tr><td>6</td><td>Servo 2 — GND</td><td>Trilho <strong>−</strong></td><td class="preto">Preto/Marrom</td></tr>
+
+<tr><td>7</td><td>Servo 3 — sinal</td><td>Arduino pino <strong>8</strong></td><td class="amarelo">Amarelo/Laranja</td></tr>
+<tr><td>8</td><td>Servo 3 — VCC</td><td>Trilho <strong>+</strong></td><td class="vermelho">Vermelho</td></tr>
+<tr><td>9</td><td>Servo 3 — GND</td><td>Trilho <strong>−</strong></td><td class="preto">Preto/Marrom</td></tr>
+
+<tr><td>10</td><td>Servo 4 — sinal</td><td>Arduino pino <strong>7</strong></td><td class="amarelo">Amarelo/Laranja</td></tr>
+<tr><td>11</td><td>Servo 4 — VCC</td><td>Trilho <strong>+</strong></td><td class="vermelho">Vermelho</td></tr>
+<tr><td>12</td><td>Servo 4 — GND</td><td>Trilho <strong>−</strong></td><td class="preto">Preto/Marrom</td></tr>
+
+<tr><td>13</td><td>Servo 5 — sinal</td><td>Arduino pino <strong>6</strong></td><td class="amarelo">Amarelo/Laranja</td></tr>
+<tr><td>14</td><td>Servo 5 — VCC</td><td>Trilho <strong>+</strong></td><td class="vermelho">Vermelho</td></tr>
+<tr><td>15</td><td>Servo 5 — GND</td><td>Trilho <strong>−</strong></td><td class="preto">Preto/Marrom</td></tr>
+
+<tr style="background:#fff3cd"><td><strong>16</strong></td><td><strong>Arduino pino GND</strong></td><td><strong>Trilho − da protoboard</strong></td><td><strong>Qualquer cor</strong></td></tr>
+
+<tr><td>17</td><td>Fonte MB-102 (pinos +)</td><td>Trilhos <strong>+</strong> da protoboard (encaixe direto)</td><td>—</td></tr>
+<tr><td>18</td><td>Fonte MB-102 (pinos −)</td><td>Trilhos <strong>−</strong> da protoboard (encaixe direto)</td><td>—</td></tr>
+<tr><td>19</td><td>Fonte MB-102 (USB)</td><td>Carregador de celular 5V</td><td>—</td></tr>
+<tr><td>20</td><td>Arduino UNO (USB)</td><td>USB do PC</td><td>—</td></tr>
+</table>
+
+<h2>⚙️ Configuração da fonte MB-102 / HW-131</h2>
+
+<div class="legenda">
+<ol>
+<li><strong>Jumpers amarelos:</strong> os DOIS devem estar na posição <strong>"5V"</strong> (não em OFF nem em 3.3V)</li>
+<li><strong>Botão POWER (branco):</strong> aperte uma vez. O LED verde deve acender confirmando saída ligada</li>
+<li><strong>USB:</strong> plugue num carregador de celular comum (saída 5V/1A ou mais) — não use porta USB do PC se possível</li>
+</ol>
+</div>
+
+<h2>🚨 Os 3 erros mais comuns (cheque antes de tudo)</h2>
+
+<div class="critico">
+<ol>
+<li><strong>GND comum esquecido:</strong> o pino GND do Arduino PRECISA estar conectado ao trilho − da protoboard. Sem isso, os servos NUNCA vão mexer mesmo com tudo ligado.</li>
+<li><strong>Jumpers da fonte em OFF:</strong> a fonte fica USB ligada (LED verde) mas os trilhos da protoboard não saem 5V.</li>
+<li><strong>Pinos da fonte fora dos trilhos +/−:</strong> a fonte é encaixada nos furos do meio (linhas a-e/f-j) por engano, e a energia não chega nos trilhos onde os servos estão.</li>
+</ol>
+</div>
+
+<h2>✅ Como testar passo a passo (depois de tudo ligado)</h2>
+
+<ol>
+<li>Liga o carregador → fonte MB-102 (LED verde acende)</li>
+<li>Aperta o botão POWER da fonte</li>
+<li>Plugue o Arduino no PC (LED do Arduino acende)</li>
+<li>Abre o terminal no VSCode na pasta do projeto</li>
+<li>Roda: <code>.\venv\Scripts\python.exe .\teste_diagnostico.py</code></li>
+<li>Os servos devem girar em sequência (polegar → mindinho)</li>
+</ol>
+
+</body>
+</html>
