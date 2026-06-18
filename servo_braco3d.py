@@ -1,4 +1,4 @@
-from pyfirmata import Arduino, SERVO, INPUT
+from pyfirmata import Arduino, SERVO, INPUT, util
 import time
 import os
 import csv
@@ -40,13 +40,20 @@ SERVO_MAX = 170    # nunca acima disso
 # Pinos listados aqui NAO recebem sinal: o servo fica relaxado (nao gira, nao
 # trava). Assim a mao funciona com os demais dedos enquanto o servo nao chega.
 # >>> Quando trocar o servo por um novo, REMOVA o pino daqui. <<<
-DESABILITADOS = {7}    # 7 = Indicador (servo morto, aguardando reposicao)
+DESABILITADOS = set()  # nenhum servo desabilitado (indicador trocado por um novo)
 
 # ── Conexao ──────────────────────────────────────────────────────────────────
 _porta = _detecta_porta()
 print(f"servo_braco3d: conectando em {_porta}...")
 board = Arduino(_porta)
 time.sleep(2)      # aguarda o Arduino inicializar antes de configurar pinos
+
+# Thread que DRENA o buffer serial de entrada. Sem isto, os dados que o Firmata
+# envia de volta se acumulam e, com o tempo, travam/atrasam a comunicacao — o
+# que faz servos nao responderem ou se comportarem de forma erratica.
+_iter = util.Iterator(board)
+_iter.start()
+time.sleep(0.2)
 
 pin1 = 6   # Polegar
 pin2 = 7   # Indicador
@@ -96,18 +103,35 @@ def rotateServo(pino, angle):
     time.sleep(0.015)
 
 def abrir_fechar(pin, on_off):
-    # Angulos calibrados fisicamente
-    angulos_aberto  = {6: 100, 7: 90, 8: 170, 9: 10, 10: 10}
-    angulos_fechado = {6: 10, 7: 90, 8: 10, 9: 170, 10: 170}
+    # Usa os angulos carregados do calibracao.txt (fonte UNICA de verdade).
+    # Editar o calibracao.txt agora afeta o sistema de verdade.
     if on_off == 1:
-        rotateServo(pin, angulos_aberto[pin])
+        rotateServo(pin, angulos_aberto.get(pin, SERVO_MIN))
     elif on_off == 0:
-        rotateServo(pin, angulos_fechado[pin])
+        rotateServo(pin, angulos_fechado.get(pin, SERVO_MAX))
 
 def abrir_todos():
     """Abre todos os dedos — usado na inicializacao e no encerramento."""
     for pin in PINOS:
         abrir_fechar(pin, 1)
+
+def arranque_suave(passo=5, intervalo=0.015, pausa_dedo=0.12):
+    """Abre os dedos SUAVEMENTE, um por um, partindo da posicao baixa (~SERVO_MIN)
+    onde eles ficam apos o reset automatico do Arduino ao abrir a porta serial.
+    Evita o movimento brusco de 'fecha-abre' e reduz o pico de corrente."""
+    for pin in PINOS:
+        if pin in DESABILITADOS:
+            continue
+        destino = _clamp(angulos_aberto.get(pin, SERVO_MIN))
+        if destino >= SERVO_MIN:
+            seq = list(range(SERVO_MIN, destino, passo)) + [destino]
+        else:
+            seq = list(range(SERVO_MIN, destino, -passo)) + [destino]
+        for a in seq:
+            board.digital[pin].write(a)
+            time.sleep(intervalo)
+        _ultimo_angulo[pin] = destino
+        time.sleep(pausa_dedo)   # pausa entre dedos: escalona a corrente
 
 def encerrar():
     """Abre todos os dedos (posicao relaxada) e fecha a conexao."""

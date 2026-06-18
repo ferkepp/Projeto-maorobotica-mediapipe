@@ -49,11 +49,12 @@ nomes = ["Polegar",  "Indicador", "Medio", "Anelar", "Mindinho"]
 for p in pinos:
     board.digital[p].mode = SERVO
 
-# Angulos iniciais — IGUAIS aos que o abrir.py usa, para baterem com os
-# bracos (horns) ja indexados na posicao aberta. O "fechado" comeca tambem
-# na posicao aberta (segura) e o usuario aumenta gradualmente ate fechar.
-aberto  = [70, 10, 10, 10, 10]
-fechado = [70, 10, 10, 10, 10]
+# Todos os dedos COMECAM em 60 graus (posicao neutra e segura). A calibracao
+# salva pode estar invertida em relacao a montagem nova; iniciar no meio evita
+# que o servo de um tranco contra o batente. Voce regula a partir dai.
+POSICAO_INICIAL = 60
+aberto  = [POSICAO_INICIAL] * 5
+fechado = [POSICAO_INICIAL] * 5
 
 # ── Helpers ───────────────────────────────────────────────────
 def mover(pino, angulo):
@@ -139,7 +140,7 @@ msvcrt.getch()
 for i, (pino, nome) in enumerate(zip(pinos, nomes)):
     aberto[i] = calibrar(i, pino, nome,
                          modo="ABERTO",
-                         angulo_inicial=aberto[i],
+                         angulo_inicial=POSICAO_INICIAL,
                          outro_angulo=fechado[i],
                          outro_modo="Fechado")
 
@@ -158,7 +159,7 @@ msvcrt.getch()
 for i, (pino, nome) in enumerate(zip(pinos, nomes)):
     fechado[i] = calibrar(i, pino, nome,
                           modo="FECHADO",
-                          angulo_inicial=aberto[i],   # comeca no ABERTO (seguro)
+                          angulo_inicial=POSICAO_INICIAL,   # comeca em 60 (neutro/seguro)
                           outro_angulo=aberto[i],
                           outro_modo="Aberto")
 
@@ -179,30 +180,7 @@ with open("calibracao.txt", "w") as f:
     for i, (pino, nome) in enumerate(zip(pinos, nomes)):
         f.write(f"{pino},{nome},{aberto[i]},{fechado[i]}\n")
 print("\n  Salvo em calibracao.txt")
-
-# Atualiza servo_braco3d.py
-novo_abrir_fechar = f"""def abrir_fechar(pin, on_off):
-    # Angulos calibrados fisicamente
-    angulos_aberto  = {{{', '.join(f'{p}: {a}' for p, a in zip(pinos, aberto))}}}
-    angulos_fechado = {{{', '.join(f'{p}: {f}' for p, f in zip(pinos, fechado))}}}
-    if on_off == 1:
-        rotateServo(pin, angulos_aberto[pin])
-    elif on_off == 0:
-        rotateServo(pin, angulos_fechado[pin])
-"""
-
-with open("servo_braco3d.py", "r") as f:
-    conteudo = f.read()
-
-inicio = conteudo.find("def abrir_fechar")
-fim    = conteudo.find("\ndef ", inicio + 1)
-if fim == -1:
-    fim = len(conteudo)
-
-with open("servo_braco3d.py", "w") as f:
-    f.write(conteudo[:inicio] + novo_abrir_fechar + conteudo[fim:])
-
-print("  servo_braco3d.py atualizado automaticamente!")
+print("  O servo_braco3d.py le esse arquivo automaticamente ao iniciar.")
 print("\n  Pressione qualquer tecla para sair...")
 msvcrt.getch()
 board.exit()

@@ -1,6 +1,6 @@
 pino,nome,aberto,fechado
-6,Polegar,100,10
-7,Indicador,90,90
+6,Polegar,140,10
+7,Indicador,120,10
 8,Medio,170,10
-9,Anelar,10,170
-10,Mindinho,10,170
+9,Anelar,20,150
+10,Mindinho,10,140

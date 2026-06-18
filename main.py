@@ -279,8 +279,8 @@ cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 cap.set(3, CAM_W)
 cap.set(4, CAM_H)
 
-print("Inicializando — abrindo todos os dedos...")
-mao.abrir_todos()
+print("Inicializando — arranque suave dos dedos...")
+mao.arranque_suave()
 print("Pronto! Pressione ESC para encerrar.")
 
 t_ant   = time.time()
